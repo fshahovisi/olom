@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>آزمون چالش‌انگیز مخلوط‌ها و محلول‌ها - علوم چهارم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style adapted to Sky Blue, Turquoise & Gold) */
+      --background: #f0f9ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #e0f2fe;
+      --surface-container-high: #cffafe;
+
+      /* Ink */
+      --on-surface: #0f2942;
+      --on-surface-variant: #3b5978;
+
+      /* Rules & borders */
+      --outline: #38bdf8;
+      --outline-variant: #bae6fd;
+
+      /* Accents */
+      --primary: #0369a1;
+      --primary-bright: #0ea5e9;
+      --on-primary: #ffffff;
+      --primary-container: #bae6fd;
+      --on-primary-container: #0c4a6e;
+      --secondary: #0f766e;
+      --secondary-bright: #14b8a6;
+      --on-secondary: #ffffff;
+      --secondary-container: #ccfbf1;
+      --tertiary: #06b6d4;
+      --gold: #f59e0b;
+      --gold-deep: #b45309;
+      --gold-soft: #fef3c7;
+      --on-gold: #0f2942;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-soft: #dcfce7;
+      --on-positive: #ffffff;
+      --error: #b91c1c;
+      --error-soft: #fee2e2;
+      --on-error: #ffffff;
+      --warning: #b45309;
+      --focus: #0369a1;
+
+      /* Data series */
+      --data-1: #0369a1;
+      --data-2: #0f766e;
+      --data-3: #f59e0b;
+      --data-4: #06b6d4;
+      --data-context: #bae6fd;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Tinted colorful Sticker shadows & motion */
+      --shadow-sky: 0 6px 20px rgb(3 105 161 / 0.14);
+      --shadow-sky-deep: 0 12px 28px rgb(3 105 161 / 0.26);
+      --shadow-teal: 0 6px 20px rgb(15 118 110 / 0.15);
+      --shadow-teal-deep: 0 12px 28px rgb(15 118 110 / 0.26);
+      --shadow-gold: 0 6px 20px rgb(245 158 11 / 0.24);
+      --shadow-gold-glow: 0 0 38px rgb(245 158 11 / 0.58), 0 12px 32px rgb(20 184 166 / 0.34);
+      --shadow-positive: 0 6px 18px rgb(21 128 61 / 0.2);
+      --shadow-error: 0 6px 18px rgb(185 28 28 / 0.18);
+
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 12% 8%, var(--surface-container-high) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, var(--surface-container) 0%, transparent 35%),
+        var(--background);
+    }
+
+    .page-grid {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      flex: 1;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header Bar */
+    .app-header {
+      width: 100%;
+      max-width: 960px;
+      margin: var(--space-md) auto 0;
+      padding: 0 var(--space-lg);
+    }
+
+    .header-pill-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border: 2px solid var(--outline-variant);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .header-metrics {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .attempt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary-bright);
+      user-select: none;
+    }
+
+    .coin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--gold-soft);
+      color: var(--on-gold);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-gold);
+      border: 2px solid var(--gold);
+      font-variant-numeric: tabular-nums;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .coin-pill.coin-pop {
+      transform: scale(1.12);
+    }
+
+    .coin-svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      animation: coinFloat 2.6s var(--ease-in-out) infinite;
+    }
+
+    @keyframes coinFloat {
+      0%, 100% { transform: translateY(0) rotateY(0deg); }
+      50% { transform: translateY(-2px) rotateY(18deg); }
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      animation: viewEnter var(--dur-long) var(--ease-out) both;
+    }
+    .view-section.active {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sticker Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+    }
+
+    .card-teal {
+      box-shadow: var(--shadow-teal);
+    }
+
+    .card-gold {
+      box-shadow: var(--shadow-gold);
+    }
+
+    /* Login Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 58ch;
+    }
+
+    .stage-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stage-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .stage-chip.teal {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .stage-chip.gold {
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+    }
+
+    /* Form Controls */
+    .login-form-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding-right: var(--space-sm);
+    }
+
+    .pill-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-container);
+    }
+
+    .inline-message {
+      min-height: 1.5rem;
+      font-size: var(--label-size);
+      font-weight: 700;
+      border-radius: var(--rounded);
+      padding: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .inline-message.error {
+      background: var(--error-soft);
+      color: var(--error);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .inline-message.success {
+      background: var(--positive-soft);
+      color: var(--positive);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-teal);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-teal-deep);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--on-gold);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Progress & Stage Header in Quiz */
+    .quiz-topbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-teal);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .student-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .stage-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-secondary);
+      background: var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 2px solid var(--outline-variant);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: var(--primary-bright);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      justify-content: center;
+    }
+
+    .q-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+    }
+
+    .q-dot.current {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: scale(1.12);
+    }
+
+    .q-dot.answered-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .q-dot.answered-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Question Card */
+    .question-layout {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .q-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .q-number-badge {
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      font-weight: 900;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--gold);
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Visual Media Frame */
+    .visual-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      border: 2px solid var(--outline-variant);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .photo-canvas {
+      width: 100%;
+      max-width: 520px;
+      height: 260px;
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      display: block;
+    }
+
+    .visual-caption {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Stage 1 & Stage 4 Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      min-height: 60px;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary-bright);
+      background: var(--surface-container);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.state-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .option-btn.state-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .option-btn.state-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: var(--shadow-error);
+    }
+    .option-btn.state-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Stage 2 True / False */
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .tf-btn {
+      min-height: 76px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      box-shadow: var(--shadow-teal);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--secondary-bright);
+      background: var(--secondary-container);
+    }
+
+    .tf-btn:disabled { cursor: default; }
+
+    .tf-btn.state-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .tf-btn.state-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Stage 3 Interactive Cards */
+    .cards-instruction {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+
+    .interactive-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pick-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      text-align: right;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+    }
+
+    .pick-card:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary-bright);
+    }
+
+    .pick-card.selected {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sky-deep);
+      transform: translateY(-2px);
+    }
+
+    .pick-card.state-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .pick-card.state-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .pick-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .pick-check {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .pick-card.selected .pick-check {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Feedback & Scientific Explanation */
+    .feedback-wrap {
+      display: none;
+      gap: var(--space-sm);
+      animation: viewEnter var(--dur-short) var(--ease-out) both;
+    }
+
+    .feedback-wrap.visible {
+      display: grid;
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-banner.positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border: 2px solid var(--positive);
+    }
+
+    .feedback-banner.negative {
+      background: var(--error-soft);
+      color: var(--error);
+      border: 2px solid var(--error);
+    }
+
+    .explanation-box {
+      background: var(--surface-container);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    .explanation-title {
+      font-weight: 900;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Quiz Navigation Footer */
+    .quiz-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-top: var(--space-sm);
+    }
+
+    /* Results & Prizes */
+    .results-hero {
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .locked-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      width: 100%;
+    }
+
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      text-align: center;
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .stat-tile.positive { background: var(--positive-soft); color: var(--positive); }
+    .stat-tile.negative { background: var(--error-soft); color: var(--error); }
+    .stat-tile.gold { background: var(--gold-soft); color: var(--gold-deep); box-shadow: var(--shadow-gold); }
+
+    .stat-value {
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+
+    /* Prizes */
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .prize-card {
+      background: var(--surface-container-low);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-long) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+      position: relative;
+    }
+
+    .prize-card.unlocked {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .prize-card.unlocked:hover {
+      transform: var(--lift);
+    }
+
+    .prize-card.locked {
+      opacity: 0.52;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+    }
+
+    .prize-card.claimed {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: scale(1.06);
+      box-shadow: var(--shadow-gold-glow);
+      z-index: 2;
+      opacity: 1;
+      filter: none;
+    }
+
+    .prize-tier-tag {
+      background: var(--surface-container);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .prize-card.unlocked .prize-tier-tag,
+    .prize-card.claimed .prize-tier-tag {
+      background: var(--gold);
+      color: var(--on-gold);
+    }
+
+    .prize-name {
+      font-weight: 900;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Visual Report Card & Bale Share */
+    .report-card-visual {
+      background: var(--surface-container);
+      border: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-teal);
+    }
+
+    .report-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px dashed var(--outline-variant);
+    }
+
+    .report-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .bale-box {
+      background: var(--secondary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border: 2px solid var(--secondary-bright);
+    }
+
+    .bale-text-preview {
+      width: 100%;
+      min-height: 130px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      font-size: var(--label-size);
+      line-height: 1.7;
+      resize: vertical;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG animation keyframes */
+    @keyframes sieveShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(8px); }
+      75% { transform: translateX(-8px); }
+    }
+    @keyframes fallDrop {
+      0% { transform: translateY(0); opacity: 0.9; }
+      100% { transform: translateY(44px); opacity: 0; }
+    }
+    @keyframes riseBubble {
+      0% { transform: translateY(0) scale(0.9); opacity: 0.85; }
+      100% { transform: translateY(-32px) scale(1.15); opacity: 0; }
+    }
+    @keyframes spoonStir {
+      0%, 100% { transform: translateX(-10px) rotate(-6deg); }
+      50% { transform: translateX(10px) rotate(6deg); }
+    }
+
+    .anim-sieve { animation: sieveShake 1.4s var(--ease-in-out) infinite; transform-origin: center; }
+    .anim-fall { animation: fallDrop 1.3s linear infinite; }
+    .anim-rise { animation: riseBubble 1.6s ease-out infinite; }
+    .anim-stir { animation: spoonStir 1.2s var(--ease-in-out) infinite; transform-origin: top center; }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm) var(--space-md) var(--space-lg); }
+      .app-header { padding: 0 var(--space-md); }
+      .card { padding: var(--space-lg); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .tf-grid { grid-template-columns: 1fr; }
+      .photo-canvas { height: 220px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Fixed Header -->
+    <header class="app-header">
+      <div class="header-pill-bar">
+        <div class="brand-group">
+          <div class="brand-badge" aria-hidden="true">
+            <i data-lucide="flask-conical"></i>
+          </div>
+          <div>
+            <h2 class="brand-title">آزمون علوم تجربی چهارم</h2>
+            <p class="brand-sub">درس دوم: مخلوط‌ها و محلول‌ها (صفحات ۸، ۱۱ تا ۱۴)</p>
+          </div>
+        </div>
+
+        <div class="header-metrics">
+          <span class="attempt-pill" id="header-attempt-badge" title="شمارنده غیرقابل تغییر دفعات ورود">
+            <i data-lucide="lock" aria-hidden="true" style="width:15px;height:15px;"></i>
+            <span id="header-attempt-text">تلاش اول</span>
+          </span>
+
+          <div class="coin-pill" id="coin-pill" aria-live="polite">
+            <svg class="coin-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" fill="var(--gold)" stroke="var(--gold-deep)" stroke-width="2.5"></circle>
+              <circle cx="18" cy="18" r="11.5" fill="var(--gold-soft)" opacity="0.55"></circle>
+              <path d="M18 9 L20.6 14.6 L26.6 15.4 L22.2 19.6 L23.3 25.5 L18 22.6 L12.7 25.5 L13.8 19.6 L9.4 15.4 L15.4 14.6 Z" fill="var(--gold-deep)"></path>
+            </svg>
+            <span id="coin-count">۰</span>
+            <span>سکه</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <!-- VIEW 1: LOGIN -->
+      <section id="view-login" class="view-section active" aria-labelledby="main-title">
+        <div class="card hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span>مسابقه علمی و بازی‌وار پایه چهارم</span>
+            </div>
+
+            <h1 id="main-title" class="display-title">
+              آزمون چالش‌انگیز <em>مخلوط‌ها و محلول‌ها</em> — علوم چهارم
+            </h1>
+
+            <p class="hero-desc">
+              آماده‌ای مثل یک دانشمند کوچک وارد آزمایشگاه بشی؟ با پاسخ درست به ۲۰ سوال متنوع در ۴ مرحله هیجان‌انگیز، سکه طلایی جمع کن و در پایان جایزه ویژه خودت رو بگیر!
+            </p>
+
+            <div class="stage-badges">
+              <span class="stage-chip">مرحله ۱: چهارگزینه‌ای</span>
+              <span class="stage-chip teal">مرحله ۲: درست و نادرست</span>
+              <span class="stage-chip">مرحله ۳: کارت‌های تعاملی</span>
+              <span class="stage-chip gold">مرحله ۴: شناسایی تصاویر واقعی</span>
+            </div>
+
+            <div class="attempt-pill" id="login-attempt-display">
+              <i data-lucide="shield-check" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span>ثبت رسمی ورود: <strong id="login-attempt-text">تلاش اول</strong></span>
+            </div>
+          </div>
+
+          <form class="login-form-panel" id="login-form" onsubmit="handleStartQuiz(event)" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="input-fname">نام دانش‌آموز</label>
+              <input class="pill-input" id="input-fname" type="text" autocomplete="given-name" placeholder="مثلاً: امیرعلی">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-lname">نام خانوادگی</label>
+              <input class="pill-input" id="input-lname" type="text" autocomplete="family-name" placeholder="مثلاً: رضایی">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-class">اسم کلاس (پایه چهارم)</label>
+              <input class="pill-input" id="input-class" type="text" placeholder="مثلاً: چهارم البرز">
+            </div>
+
+            <div id="login-error" class="inline-message" role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="rocket" aria-hidden="true" style="width:20px;height:20px;"></i>
+              <span>شروع بازی و آزمون</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 2: QUIZ ARENA -->
+      <section id="view-quiz" class="view-section" aria-label="محیط آزمون">
+        <div class="quiz-topbar">
+          <div class="quiz-meta-row">
+            <span class="stage-title-badge" id="stage-badge">مرحله اول: چهارگزینه‌ای</span>
+            <span class="student-tag" id="quiz-student-tag">دانش‌آموز: —</span>
+          </div>
+
+          <div class="progress-track" aria-label="پیشرفت آزمون">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <div class="q-dots" id="q-dots-container" aria-label="ناوبری سریع سوالات"></div>
+        </div>
+
+        <article class="card question-layout" id="question-card">
+          <div class="q-header-row">
+            <span class="q-number-badge" id="q-number-label">سوال ۱ از ۲۰</span>
+            <span class="stage-chip teal" id="q-topic-label">مبحث: جداسازی مخلوط‌ها</span>
+          </div>
+
+          <div class="visual-stage" id="visual-stage"></div>
+
+          <h2 class="q-prompt" id="q-prompt-text"></h2>
+
+          <div id="interaction-area"></div>
+
+          <div class="feedback-wrap" id="feedback-wrap" aria-live="polite">
+            <div class="feedback-banner" id="feedback-banner"></div>
+            <div class="explanation-box" id="explanation-box">
+              <span class="explanation-title">نکته علمی کتاب درسی:</span>
+              <span id="explanation-text"></span>
+            </div>
+          </div>
+
+          <div class="quiz-nav-row">
+            <button type="button" class="btn btn-outline" id="btn-prev-q" onclick="goToPrevQuestion()">
+              <i data-lucide="arrow-right" aria-hidden="true" style="width:18px;height:18px;"></i>
+              <span>سوال قبلی</span>
+            </button>
+
+            <button type="button" class="btn btn-primary" id="btn-next-q" onclick="goToNextQuestion()">
+              <span id="btn-next-label">سوال بعدی</span>
+              <i data-lucide="arrow-left" aria-hidden="true" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 3: RESULTS & PRIZES -->
+      <section id="view-results" class="view-section" aria-label="کارنامه و جوایز">
+        <div class="card results-hero">
+          <span class="locked-notice">
+            <i data-lucide="lock" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>آزمون به پایان رسید و بازگشت به سوالات قبلی قفل شد</span>
+          </span>
+
+          <h1 class="display-title">کارنامه علمی <em id="result-student-name">قهرمان علوم</em></h1>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-value" id="stat-score">۰ از ۲۰</span>
+              <span class="stat-label">نمره نهایی</span>
+            </div>
+            <div class="stat-tile positive">
+              <span class="stat-value" id="stat-correct">۰</span>
+              <span class="stat-label">پاسخ درست</span>
+            </div>
+            <div class="stat-tile negative">
+              <span class="stat-value" id="stat-wrong">۰</span>
+              <span class="stat-label">پاسخ نادرست</span>
+            </div>
+            <div class="stat-tile gold">
+              <span class="stat-value" id="stat-coins">۰</span>
+              <span class="stat-label">سکه طلایی جمع‌شده</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prize Selection -->
+        <div class="card card-gold" id="prize-section">
+          <div class="q-header-row" style="margin-bottom: var(--space-md);">
+            <h2 class="q-prompt" style="margin:0;">جایزه قهرمانی خودت را انتخاب کن!</h2>
+            <span class="stage-chip gold" id="prize-status-chip">فقط ۱ جایزه قابل انتخاب است</span>
+          </div>
+
+          <p class="hero-desc" id="prize-guide-text" style="margin-bottom: var(--space-lg);"></p>
+
+          <div class="prizes-grid" id="prizes-grid">
+            <button type="button" class="prize-card" data-prize="shoes" onclick="claimPrize('shoes')">
+              <span class="prize-tier-tag">۱ تا ۵ سکه</span>
+              <svg width="110" height="88" viewBox="0 0 120 90" aria-hidden="true">
+                <path d="M18 58 L36 32 L54 38 L78 52 L104 54 C109 55 110 66 102 68 L20 68 C14 68 14 62 18 58 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"></path>
+                <path d="M16 68 L104 68 L104 75 L16 75 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"></path>
+                <rect x="24" y="75" width="8" height="7" rx="2" fill="var(--gold)"></rect>
+                <rect x="46" y="75" width="8" height="7" rx="2" fill="var(--gold)"></rect>
+                <rect x="72" y="75" width="8" height="7" rx="2" fill="var(--gold)"></rect>
+                <rect x="92" y="75" width="8" height="7" rx="2" fill="var(--gold)"></rect>
+                <path d="M48 44 L66 56 M54 40 L72 52" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+              <h3 class="prize-name">کفش فوتبال</h3>
+              <span class="brand-sub" data-prize-state="shoes">بررسی وضعیت...</span>
+            </button>
+
+            <button type="button" class="prize-card" data-prize="bike" onclick="claimPrize('bike')">
+              <span class="prize-tier-tag">۶ تا ۱۰ سکه</span>
+              <svg width="120" height="88" viewBox="0 0 130 90" aria-hidden="true">
+                <circle cx="30" cy="60" r="19" fill="none" stroke="var(--on-surface)" stroke-width="4"></circle>
+                <circle cx="100" cy="60" r="19" fill="none" stroke="var(--on-surface)" stroke-width="4"></circle>
+                <circle cx="30" cy="60" r="4" fill="var(--gold)"></circle>
+                <circle cx="100" cy="60" r="4" fill="var(--gold)"></circle>
+                <path d="M30 60 L58 60 L78 34 L46 34 Z" fill="none" stroke="var(--secondary)" stroke-width="4.5" stroke-linejoin="round"></path>
+                <path d="M78 34 L100 60 M74 26 L88 26" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round"></path>
+                <path d="M40 30 L52 30" stroke="var(--gold-deep)" stroke-width="5" stroke-linecap="round"></path>
+              </svg>
+              <h3 class="prize-name">دوچرخه</h3>
+              <span class="brand-sub" data-prize-state="bike">بررسی وضعیت...</span>
+            </button>
+
+            <button type="button" class="prize-card" data-prize="ball" onclick="claimPrize('ball')">
+              <span class="prize-tier-tag">۱۱ تا ۲۰ سکه</span>
+              <svg width="110" height="88" viewBox="0 0 110 90" aria-hidden="true">
+                <circle cx="55" cy="45" r="33" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3.5"></circle>
+                <polygon points="55,30 68,40 63,55 47,55 42,40" fill="var(--primary)"></polygon>
+                <path d="M55 30 L55 12 M68 40 L85 33 M63 55 L74 71 M47 55 L36 71 M42 40 L25 33" stroke="var(--on-surface)" stroke-width="2.5"></path>
+                <circle cx="55" cy="45" r="33" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 4"></circle>
+              </svg>
+              <h3 class="prize-name">توپ فوتبال</h3>
+              <span class="brand-sub" data-prize-state="ball">بررسی وضعیت...</span>
+            </button>
+          </div>
+
+          <div id="prize-feedback" class="inline-message" style="margin-top: var(--space-md);" aria-live="polite"></div>
+        </div>
+
+        <!-- Visual Report Card & Bale Sharing -->
+        <div class="card card-teal" id="share-section">
+          <h2 class="q-prompt" style="margin-bottom: var(--space-md);">کارت کارنامه و ارسال به معلم در پیام‌رسان بله</h2>
+
+          <div class="report-card-visual" id="report-card-preview">
+            <div class="report-row">
+              <strong>نام و نام خانوادگی:</strong>
+              <span id="rc-name">—</span>
+            </div>
+            <div class="report-row">
+              <strong>کلاس:</strong>
+              <span id="rc-class">—</span>
+            </div>
+            <div class="report-row">
+              <strong>شماره ورود (تلاش):</strong>
+              <span id="rc-attempt">—</span>
+            </div>
+            <div class="report-row">
+              <strong>نتیجه آزمون:</strong>
+              <span id="rc-score">—</span>
+            </div>
+            <div class="report-row">
+              <strong>جایزه دریافتی:</strong>
+              <span id="rc-prize">هنوز انتخاب نشده</span>
+            </div>
+          </div>
+
+          <div class="bale-box" style="margin-top: var(--space-lg);">
+            <label class="field-label" for="bale-text-preview">متن آماده کارنامه برای ارسال مستقیم در پیام‌رسان بله (ble.ir):</label>
+            <textarea id="bale-text-preview" class="bale-text-preview" readonly></textarea>
+
+            <div class="share-actions">
+              <button type="button" class="btn btn-secondary" onclick="copyReportForBale()">
+                <i data-lucide="send" aria-hidden="true" style="width:18px;height:18px;"></i>
+                <span>ارسال / کپی کارنامه برای پیام‌رسان بله</span>
+              </button>
+
+              <button type="button" class="btn btn-primary" onclick="downloadReportImage()">
+                <i data-lucide="download" aria-hidden="true" style="width:18px;height:18px;"></i>
+                <span>دانلود کارت دیداری کارنامه (PNG)</span>
+              </button>
+
+              <button type="button" class="btn btn-outline" id="btn-retry-quiz" onclick="startNewAttempt(this)">
+                <i data-lucide="rotate-ccw" aria-hidden="true" style="width:18px;height:18px;"></i>
+                <span>شروع تلاش جدید</span>
+              </button>
+            </div>
+
+            <div id="share-feedback" class="inline-message" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      تهیه و تنظیم: فروزان شاه اویسی
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA & QUESTIONS (Grounded strictly in Science 4th Grade Lesson 2)
+       ========================================================================= */
+    const QUESTIONS = [
+      // STAGE 1: Multiple Choice (Q1 - Q5) — distributed correct indices: 1, 3, 0, 2, 1
+      {
+        id: 1,
+        stage: 1,
+        type: 'mcq',
+        topic: `داستان احمد (شکر و نخودچی) - صفحه ۸`,
+        visual: `sieve-sugar`,
+        caption: `تصویر آزمایشی: جداسازی دانه‌های شکر از نخودچی`,
+        prompt: `احمد متوجه شد مقداری شکر با نخودچی مخلوط شده است. بهترین و سریع‌ترین روش برای جدا کردن شکر از نخودچی کدام است؟`,
+        options: [
+          `ریختن مخلوط در آب سرد و صاف کردن با کاغذ صافی`,
+          `استفاده از الک با سوراخ‌های کوچک‌تر از نخودچی و بزرگ‌تر از دانه‌های شکر`,
+          `حرارت دادن مخلوط روی شعله تا شکر بخار شود`,
+          `هم زدن شدید مخلوط با قاشق چوبی در ظرف خشک`
+        ],
+        correctIndex: 1,
+        explanation: `اندازه دانه‌های نخودچی بسیار بزرگ‌تر از دانه‌های شکر است. با الک کردن، دانه‌های ریز شکر از سوراخ‌های الک عبور می‌کنند و نخودچی‌های درشت روی الک باقی می‌مانند.`
+      },
+      {
+        id: 2,
+        stage: 1,
+        type: 'mcq',
+        topic: `فکر کنید (صافی مناسب) - صفحه ۱۱ و ۱۲`,
+        visual: `sieve-peanuts`,
+        caption: `مقایسه اندازه سنگ‌ریزه، بادام زمینی شکسته و بادام زمینی سالم`,
+        prompt: `اگر مخلوطی از سنگ‌ریزه، بادام زمینی شکسته و بادام زمینی سالم داشته باشیم، برای جدا کردن بادام زمینی‌های سالم از بقیه مواد از چه صافی‌ای استفاده می‌کنیم؟`,
+        options: [
+          `صافی بسیار ریز که فقط گرد و خاک از آن عبور کند`,
+          `ظرف دربسته بدون هیچ‌گونه سوراخ`,
+          `دو لیوان آب گرم به همراه زمان‌سنج`,
+          `صافی با سوراخ‌هایی که سنگ‌ریزه و بادام شکسته رد شوند اما بادام سالم بماند`
+        ],
+        correctIndex: 3,
+        explanation: `برای جداسازی با صافی باید اندازه سوراخ‌های صافی طوری باشد که ذره‌های کوچک‌تر (سنگ‌ریزه و بادام شکسته) عبور کنند و بادام زمینی‌های سالم روی صافی بمانند.`
+      },
+      {
+        id: 3,
+        stage: 1,
+        type: 'mcq',
+        topic: `فعالیت سه لیوان و نبات - صفحه ۱۱`,
+        visual: `rock-candy-3`,
+        caption: `مقایسه حل شدن شاخه نبات، خرده نبات و پودر نبات با جرم برابر`,
+        prompt: `در فعالیت سه لیوان آب هم‌دما با جرم برابر از نبات (لیوان ۱: شاخه نبات، لیوان ۲: خرده نبات، لیوان ۳: پودر نبات)، کدام یک سریع‌تر حل می‌شود؟`,
+        options: [
+          `لیوان ۳ (پودر نبات)؛ چون ذره‌های آن بسیار ریزتر است`,
+          `لیوان ۱ (شاخه نبات سالم)؛ چون یک‌تکه و سنگین است`,
+          `هر سه لیوان دقیقاً در یک زمان مساوی حل می‌شوند`,
+          `لیوان ۲ (خرده نبات)؛ چون لبه‌های تیزی دارد`
+        ],
+        correctIndex: 0,
+        explanation: `هر چه ذره‌های ماده حل‌شونده ریزتر باشند، تماس بیشتری با آب دارند و سریع‌تر حل می‌شوند؛ بنابراین پودر نبات سریع‌تر از خرده نبات و خرده نبات سریع‌تر از شاخه نبات حل می‌شود.`
+      },
+      {
+        id: 4,
+        stage: 1,
+        type: 'mcq',
+        topic: `تأثیر گرما بر حل شدن - صفحه ۱۱ و ۱۲`,
+        visual: `hot-vs-cold`,
+        caption: `مقایسه حل شدن قند در آب داغ و آب سرد`,
+        prompt: `اگر دو حبه قند یکسان را هم‌زمان در دو لیوان آب (یکی آب داغ و دیگری آب سرد) بیندازیم و به یک اندازه هم بزنیم، چه مشاهده می‌کنیم؟`,
+        options: [
+          `قند در آب سرد سریع‌تر از آب داغ حل می‌شود`,
+          `قند در آب داغ اصلاً حل نمی‌شود و ته‌نشین می‌شود`,
+          `قند در آب داغ بسیار سریع‌تر حل می‌شود؛ چون گرما سرعت حل شدن را بالا می‌برد`,
+          `آب سرد پس از مدتی خودبه‌خود تبخیر می‌شود`
+        ],
+        correctIndex: 2,
+        explanation: `گرما یکی از عوامل مهم و مؤثر بر حل شدن مواد است. افزایش دمای آب باعث می‌شود ذره‌های قند یا نبات سریع‌تر در آب حل شوند.`
+      },
+      {
+        id: 5,
+        stage: 1,
+        type: 'mcq',
+        topic: `عوامل مؤثر بر سرعت حل شدن - صفحه ۱۱ و ۱۲`,
+        visual: `stir-warm`,
+        caption: `اثر گرما، هم زدن و اندازه ذرات بر سرعت حل شدن`,
+        prompt: `امیر می‌خواهد یک قاشق شکر را در کمترین زمان ممکن درون آب حل کند. کدام حالت بهترین نتیجه را به او می‌دهد؟`,
+        options: [
+          `آب یخ + بدون هم زدن + نبات درشت`,
+          `آب گرم + هم زدن با قاشق + شکر دانه‌ریز`,
+          `آب سرد + بدون هم زدن + قند حبه`,
+          `قرار دادن لیوان در یخچال بدون تکان دادن`
+        ],
+        correctIndex: 1,
+        explanation: `ترکیب سه عامل گرمای آب، ریز بودن ذرات و هم زدن با قاشق باعث می‌شود سرعت حل شدن مواد جامد در آب به بیشترین حالت برسد.`
+      },
+
+      // STAGE 2: True / False (Q6 - Q10)
+      {
+        id: 6,
+        stage: 2,
+        type: 'tf',
+        topic: `شفاف بودن محلول‌ها - صفحه ۱۲ و ۱۳`,
+        visual: `transparent-solution`,
+        caption: `عبور نور از محلول شفاف در برابر مخلوط کدر`,
+        prompt: `منظور از شفاف بودن یک محلول (مخلوط یکنواخت) این است که حتماً باید بی‌رنگ باشد؛ بنابراین محلول‌های رنگی شفاف نیستند.`,
+        correctBool: false,
+        explanation: `نادرست است! منظور از شفاف بودن، بی‌رنگ بودن نیست؛ بلکه یک‌دست بودن، لایه‌لایه نبودن و نبود ذرات معلق است به طوری که نور از آن عبور کند (مثل چای صاف‌شده).`
+      },
+      {
+        id: 7,
+        stage: 2,
+        type: 'tf',
+        topic: `حلال و حل‌شونده - صفحه ۱۲ و ۱۳`,
+        visual: `solvent-solute`,
+        caption: `اجزای تشکیل‌دهنده محلول آب و نمک`,
+        prompt: `در محلول آب و نمک، «آب» نقش حلال را دارد و «نمک» ماده حل‌شونده است.`,
+        correctBool: true,
+        explanation: `درست است! هر محلول دو بخش دارد: حلال (ماده‌ای که حل می‌کند، مانند آب) و حل‌شونده (ماده‌ای که حل می‌شود، مانند نمک یا شکر).`
+      },
+      {
+        id: 8,
+        stage: 2,
+        type: 'tf',
+        topic: `روش تبخیر (بخار کردن) - صفحه ۱۲ و ۱۳`,
+        visual: `evaporation`,
+        caption: `جداسازی نمک از آب شور با حرارت و بخار شدن آب`,
+        prompt: `برای جدا کردن نمک از آب شور و تهیه نمک خوراکی، می‌توان از روش تبخیر (حرارت دادن) استفاده کرد.`,
+        correctBool: true,
+        explanation: `درست است! در روش تبخیر برای محلول‌های جامد در مایع، آب بر اثر گرما بخار می‌شود و ماده جامد حل‌شونده (نمک) در ته ظرف باقی می‌ماند.`
+      },
+      {
+        id: 9,
+        stage: 2,
+        type: 'tf',
+        topic: `جداسازی آب و روغن (سرریز کردن) - صفحه ۱۳`,
+        visual: `oil-water-pour`,
+        caption: `مخلوط دو لایه آب و روغن و روش سرریز کردن`,
+        prompt: `آب و روغن یک مخلوط یکنواخت است و بهترین روش جداسازی آن، صاف کردن با کاغذ صافی است.`,
+        correctBool: false,
+        explanation: `نادرست است! آب و روغن مخلوط غیریکنواخت مایع در مایع هستند. چون روغن سبک‌تر است روی آب قرار می‌گیرد و با روش «سرریز کردن» از آب جدا می‌شود.`
+      },
+      {
+        id: 10,
+        stage: 2,
+        type: 'tf',
+        topic: `مخلوط یکنواخت گاز در گاز - صفحه ۱۳`,
+        visual: `clean-air`,
+        caption: `پراکندگی یکنواخت گازها در هوای تمیز`,
+        prompt: `هوای تمیز که تنفس می‌کنیم، نمونه‌ای از یک مخلوط یکنواخت (محلول) گاز در گاز است.`,
+        correctBool: true,
+        explanation: `درست است! در هوای تمیز گازهای مختلف به طور یکنواخت پراکنده شده‌اند و شفاف است؛ اما اگر گرد و غبار وارد آن شود به مخلوط غیریکنواخت تبدیل می‌شود.`
+      },
+
+      // STAGE 3: Interactive Cards (Q11 - Q15)
+      {
+        id: 11,
+        stage: 3,
+        type: 'cards',
+        topic: `سهم من در استفاده درست از مخلوط‌ها - صفحه ۱۴`,
+        visual: `safety-bottles`,
+        caption: `نکات ایمنی هنگام کار با شوینده‌ها و محلول‌ها`,
+        prompt: `برای حفظ سلامتی و ایمنی در خانه، کدام کارت‌ها رفتارهای درست درباره مخلوط‌ها را نشان می‌دهند؟`,
+        requiredCount: 2,
+        cards: [
+          { icon: `shield-check`, text: `هیچ‌گاه شوینده‌های مختلف را با هم مخلوط نمی‌کنم` },
+          { icon: `alert-triangle`, text: `برای تمیزتر شدن، دو شوینده قوی را در یک ظرف ترکیب می‌کنم` },
+          { icon: `ban`, text: `هیچ‌گاه محلول‌ها و مخلوط‌هایی را که نمی‌شناسم، نمی‌چشم` },
+          { icon: `help-circle`, text: `برای شناخت مایع داخل بطری بی‌نام، کمی از آن را مزه می‌کنم` }
+        ],
+        correctIndices: [0, 2],
+        explanation: `مخلوط کردن شوینده‌های مختلف ممکن است گازهای سمی بسازد و به ما آسیب برساند؛ همچنین چشیدن مخلوط‌های ناشناخته بسیار خطرناک است.`
+      },
+      {
+        id: 12,
+        stage: 3,
+        type: 'cards',
+        topic: `مسئولیت‌پذیری و حفظ طبیعت - صفحه ۱۴`,
+        visual: `label-read`,
+        caption: `خواندن برچسب ظروف و پرهیز از زیاده‌روی`,
+        prompt: `کدام کارت‌ها نشانه رفتار درست یک دانش‌آموز باهوش در مصرف شوینده‌ها و مخلوط‌هاست؟`,
+        requiredCount: 2,
+        cards: [
+          { icon: `droplets`, text: `هنگام شستن دست‌ها، در استفاده از مایع دست‌شویی زیاده‌روی نمی‌کنم` },
+          { icon: `file-text`, text: `هنگام استفاده از مواد، حتماً برچسب روی ظرف آن‌ها را با دقت می‌خوانم` },
+          { icon: `trash-2`, text: `شوینده‌ها و رنگ‌ها هیچ آسیبی به طبیعت و جانداران نمی‌زنند` },
+          { icon: `shuffle`, text: `برچسب روی قوطی‌های آزمایشگاه را می‌کنم و دور می‌اندازم` }
+        ],
+        correctIndices: [0, 1],
+        explanation: `شوینده‌ها و رنگ‌ها برای جانداران و طبیعت مضر هستند؛ بنابراین باید از زیاده‌روی در مصرف مایع دست‌شویی خودداری کنیم و همیشه برچسب روی ظرف‌ها را بخوانیم.`
+      },
+      {
+        id: 13,
+        stage: 3,
+        type: 'cards',
+        topic: `تهیه سریع شیر عسل خنک - صفحه ۱۲`,
+        visual: `honey-milk`,
+        caption: `روش علمی حل کردن سریع عسل در شیر برای تهیه نوشیدنی خنک`,
+        prompt: `می‌خواهیم خیلی سریع یک لیوان «شیر عسل خنک» آماده کنیم. کدام کارت بهترین روش علمی را نشان می‌دهد؟`,
+        requiredCount: 1,
+        cards: [
+          { icon: `snowflake`, text: `عسل را در یک لیوان پر از شیر یخ می‌ریزیم و آرام هم می‌زنیم` },
+          { icon: `flame`, text: `ابتدا مقدار کمی شیر را داغ می‌کنیم، عسل را سریع در آن حل می‌کنیم و سپس بقیه شیر سرد را اضافه می‌کنیم` },
+          { icon: `thermometer`, text: `کل شیر و عسل را می‌جوشانیم و همان‌طور داغ می‌نوشیم` }
+        ],
+        correctIndices: [1],
+        explanation: `چون عسل در مایع گرم بسیار سریع‌تر حل می‌شود، حل کردن آن در مقدار کمی شیر داغ و افزودن بقیه شیر سرد، هم حل شدن را سریع می‌کند و هم نوشیدنی را خنک نگه می‌دارد.`
+      },
+      {
+        id: 14,
+        stage: 3,
+        type: 'cards',
+        topic: `ایمنی در خانه و آزمایشگاه - صفحه ۱۴`,
+        visual: `kitchen-safety`,
+        caption: `برچسب‌گذاری و رعایت اصول بهداشتی`,
+        prompt: `در کار با محلول‌ها و شوینده‌ها در خانه، کدام کارت‌ها کارهای ایمن و درست را نشان می‌دهند؟`,
+        requiredCount: 2,
+        cards: [
+          { icon: `tag`, text: `روی بطری محلول‌های خانگی برچسب نام می‌زنم تا با آب اشتباه گرفته نشود` },
+          { icon: `hand`, text: `به اندازه نیاز از مایع دست‌شویی استفاده می‌کنم تا اسراف نشود` },
+          { icon: `flask-conical`, text: `بطری‌های شوینده را بدون خواندن برچسب داخل کمد آشپزخانه می‌ریزم` },
+          { icon: `alert-octagon`, text: `برای باز شدن لوله، چند شوینده مختلف را هم‌زمان روی هم می‌ریزم` }
+        ],
+        correctIndices: [0, 1],
+        explanation: `خواندن و زدن برچسب از حوادث جلوگیری می‌کند و مصرف به‌اندازه مایع دست‌شویی هم به پاکیزگی و هم به حفظ محیط زیست کمک می‌کند.`
+      },
+      {
+        id: 15,
+        stage: 3,
+        type: 'cards',
+        topic: `کاربرد مخلوط‌ها در زندگی - صفحه ۱۳ و ۱۴`,
+        visual: `everyday-mix`,
+        caption: `نقش مخلوط‌ها در ساختمان‌سازی، آشپزی و بهداشت`,
+        prompt: `کدام کارت‌ها کاربردهای واقعی و درست مخلوط‌ها را در زندگی روزمره نشان می‌دهند؟`,
+        requiredCount: 3,
+        cards: [
+          { icon: `hammer`, text: `ساختمان‌سازی: مخلوط کردن سیمان، ماسه و آب برای ساخت ملات` },
+          { icon: `utensils`, text: `آشپزی: مخلوط کردن سبزیجات و ادویه‌ها برای سالاد و غذا` },
+          { icon: `heart-pulse`, text: `سلامتی و بهداشت: داروها و شوینده‌ها نیز مخلوط هستند` },
+          { icon: `x-circle`, text: `نوشیدن مخلوط آب و گچ برای رفع تشنگی` }
+        ],
+        correctIndices: [0, 1, 2],
+        explanation: `در ساختمان‌سازی (ملات سیمان و گچ)، آشپزی (سالاد و ادویه) و پزشکی و بهداشت (داروها و شوینده‌ها) به طور گسترده از مخلوط‌ها استفاده می‌کنیم.`
+      },
+
+      // STAGE 4: Realistic Photos Identification (Q16 - Q20)
+      {
+        id: 16,
+        stage: 4,
+        type: 'photo',
+        topic: `تشخیص از تصویر واقعی (۱)`,
+        photoScene: `salad`,
+        caption: `تصویر واقعی: کاسه سالاد فصل تازه`,
+        prompt: `به این تصویر واقعی از سالاد دقت کن. سالاد از نظر علمی چه نوع مخلوطی است؟`,
+        options: [
+          `مخلوط غیریکنواخت «جامد در جامد»`,
+          `مخلوط یکنواخت (محلول) «جامد در مایع»`,
+          `مخلوط غیریکنواخت «مایع در مایع»`,
+          `مخلوط یکنواخت «گاز در مایع»`
+        ],
+        correctIndex: 0,
+        explanation: `در سالاد، تکه‌های جامد خیار، گوجه‌فرنگی و کاهو در کنار هم قرار دارند، خواص اولیه خود را حفظ کرده‌اند و یکنواخت نیستند؛ پس مخلوط غیریکنواخت جامد در جامد است.`
+      },
+      {
+        id: 17,
+        stage: 4,
+        type: 'photo',
+        topic: `تشخیص از تصویر واقعی (۲)`,
+        photoScene: `saltwater`,
+        caption: `تصویر واقعی: لیوان شفاف آب‌نمک در کنار بلورهای نمک`,
+        prompt: `نمک به طور کامل در آب لیوان حل شده و یک مایع کاملاً شفاف ساخته است. این مخلوط چه نوعی است؟`,
+        options: [
+          `مخلوط غیریکنواخت «مایع در مایع»`,
+          `مخلوط یکنواخت (محلول) «جامد در مایع»`,
+          `مخلوط غیریکنواخت «جامد در جامد»`,
+          `مخلوط یکنواخت «گاز در گاز»`
+        ],
+        correctIndex: 1,
+        explanation: `نمک جامد و آب مایع است. وقتی نمک در آب حل می‌شود ذرات آن به طور مساوی پراکنده می‌شوند و یک مخلوط یکنواخت (محلول) شفاف جامد در مایع به دست می‌آید.`
+      },
+      {
+        id: 18,
+        stage: 4,
+        type: 'photo',
+        topic: `تشخیص از تصویر واقعی (۳)`,
+        photoScene: `oilwater`,
+        caption: `تصویر واقعی: لایه طلایی روغن روی آب شفاف در لیوان شیشه‌ای`,
+        prompt: `در این تصویر می‌بینی که روغن روی آب قرار گرفته و دو لایه جدا تشکیل شده است. این مخلوط کدام است؟`,
+        options: [
+          `مخلوط یکنواخت «مایع در مایع»`,
+          `مخلوط غیریکنواخت «جامد در مایع»`,
+          `مخلوط غیریکنواخت «مایع در مایع»`,
+          `مخلوط یکنواخت «جامد در گاز»`
+        ],
+        correctIndex: 2,
+        explanation: `آب و روغن هر دو مایع‌اند؛ اما با هم ترکیب یکنواخت نمی‌سازند و روغن سبک‌تر بالاتر می‌ایستد. بنابراین یک مخلوط غیریکنواخت مایع در مایع است.`
+      },
+      {
+        id: 19,
+        stage: 4,
+        type: 'photo',
+        topic: `تشخیص از تصویر واقعی (۴)`,
+        photoScene: `dust`,
+        caption: `تصویر واقعی: ذرات معلق گرد و غبار در پرتو نور خورشید`,
+        prompt: `در این تصویر ذرات ریز گرد و غبار در هوای اتاق پراکنده شده‌اند. این مخلوط از چه نوعی است؟`,
+        options: [
+          `مخلوط یکنواخت «گاز در گاز»`,
+          `مخلوط یکنواخت «مایع در گاز»`,
+          `مخلوط غیریکنواخت «مایع در مایع»`,
+          `مخلوط غیریکنواخت «جامد در گاز»`
+        ],
+        correctIndex: 3,
+        explanation: `گرد و غبار شامل ذره‌های ریز جامد و هوا از گاز تشکیل شده است. چون پخش شدن آن‌ها در هوا یکنواخت نیست، یک مخلوط غیریکنواخت جامد در گاز است.`
+      },
+      {
+        id: 20,
+        stage: 4,
+        type: 'photo',
+        topic: `تشخیص از تصویر واقعی (۵)`,
+        photoScene: `saffron`,
+        caption: `تصویر واقعی: استکان بلوری زعفران دم‌کرده و صاف‌شده`,
+        prompt: `این استکان حاوی زعفران دم‌کرده و صاف‌شده است که کاملاً یک‌دست است و نور به راحتی از آن عبور می‌کند. نوع آن چیست؟`,
+        options: [
+          `مخلوط غیریکنواخت «جامد در جامد»`,
+          `مخلوط یکنواخت (محلول) «جامد در مایع»`,
+          `مخلوط غیریکنواخت «جامد در گاز»`,
+          `مخلوط یکنواخت «گاز در گاز»`
+        ],
+        correctIndex: 1,
+        explanation: `زعفران دم‌کرده و صاف‌شده اگرچه طلایی‌رنگ است، اما ذرات معلق و لایه‌لایه ندارد و شفاف است؛ بنابراین یک محلول (مخلوط یکنواخت) جامد در مایع است.`
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT (Persisted via notebookAppApi)
+       ========================================================================= */
+    const PERSIAN_DIGITS = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+    const LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    let appState = {
+      loginCount: 1,
+      student: { firstName: ``, lastName: ``, className: `` },
+      currentIdx: 0,
+      coins: 0,
+      quizStarted: false,
+      quizFinished: false,
+      selectedPrize: null,
+      answers: {} // qId -> { correct: bool, chosen: any }
+    };
+
+    let tempSelectedCards = [];
+    let confettiAnimId = null;
+
+    function toFa(num) {
+      return String(num).replace(/\d/g, function(d) {
+        return PERSIAN_DIGITS[Number(d)];
+      });
+    }
+
+    function formatAttemptLabel(n) {
+      const ordinals = [
+        ``, `اول`, `دوم`, `سوم`, `چهارم`, `پنجم`,
+        `ششم`, `هفتم`, `هشتم`, `نهم`, `دهم`
+      ];
+      if (n >= 1 && n < ordinals.length) {
+        return `تلاش ` + ordinals[n];
+      }
+      return `تلاش ` + toFa(n) + `ام`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi) {
+        try {
+          await window.notebookAppApi.setAppState({
+            loginCount: appState.loginCount,
+            student: appState.student,
+            lastScore: countCorrect(),
+            lastPrize: appState.selectedPrize
+          });
+        } catch (err) {
+          // Graceful fallback if host rejects
+        }
+      }
+    }
+
+    function updateAttemptBadges() {
+      const label = formatAttemptLabel(appState.loginCount);
+      const hText = document.getElementById(`header-attempt-text`);
+      const lText = document.getElementById(`login-attempt-text`);
+      if (hText) hText.textContent = label;
+      if (lText) lText.textContent = label;
+    }
+
+    function updateCoinHeader(animatePop) {
+      const countEl = document.getElementById(`coin-count`);
+      const pillEl = document.getElementById(`coin-pill`);
+      if (countEl) countEl.textContent = toFa(appState.coins);
+      if (animatePop && pillEl) {
+        pillEl.classList.remove(`coin-pop`);
+        void pillEl.offsetWidth;
+        pillEl.classList.add(`coin-pop`);
+        setTimeout(function() {
+          if (pillEl) pillEl.classList.remove(`coin-pop`);
+        }, 320);
+      }
+    }
+
+    function countCorrect() {
+      let c = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const a = appState.answers[QUESTIONS[i].id];
+        if (a && a.correct) c++;
+      }
+      return c;
+    }
+
+    function countAnswered() {
+      return Object.keys(appState.answers).length;
+    }
+
+    function switchView(viewId) {
+      const views = [`view-login`, `view-quiz`, `view-results`];
+      for (let i = 0; i < views.length; i++) {
+        const el = document.getElementById(views[i]);
+        if (el) {
+          if (views[i] === viewId) el.classList.add(`active`);
+          else el.classList.remove(`active`);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    /* =========================================================================
+       LOGIN & START
+       ========================================================================= */
+    function handleStartQuiz(e) {
+      if (e) e.preventDefault();
+      const fnameEl = document.getElementById(`input-fname`);
+      const lnameEl = document.getElementById(`input-lname`);
+      const classEl = document.getElementById(`input-class`);
+      const errEl = document.getElementById(`login-error`);
+
+      const fname = fnameEl ? fnameEl.value.trim() : ``;
+      const lname = lnameEl ? lnameEl.value.trim() : ``;
+      const cls = classEl ? classEl.value.trim() : ``;
+
+      if (!fname || !lname || !cls) {
+        if (errEl) {
+          errEl.textContent = `لطفاً نام، نام خانوادگی و اسم کلاس را کامل وارد کن پسرم تا وارد مسابقه شویم!`;
+          errEl.className = `inline-message error`;
+        }
+        return;
+      }
+
+      if (errEl) {
+        errEl.textContent = ``;
+        errEl.className = `inline-message`;
+      }
+
+      appState.student = { firstName: fname, lastName: lname, className: cls };
+      appState.currentIdx = 0;
+      appState.coins = 0;
+      appState.answers = {};
+      appState.quizStarted = true;
+      appState.quizFinished = false;
+      appState.selectedPrize = null;
+      tempSelectedCards = [];
+
+      updateCoinHeader(false);
+      persistState();
+
+      const stuTag = document.getElementById(`quiz-student-tag`);
+      if (stuTag) {
+        stuTag.textContent = `دانش‌آموز: ${fname} ${lname} (${cls})`;
+      }
+
+      switchView(`view-quiz`);
+      renderQuestion();
+    }
+
+    /* =========================================================================
+       QUIZ RENDERING
+       ========================================================================= */
+    function getStageLabel(stageNum) {
+      if (stageNum === 1) return `مرحله اول: سوالات چهارگزینه‌ای`;
+      if (stageNum === 2) return `مرحله دوم: درست و نادرست`;
+      if (stageNum === 3) return `مرحله سوم: کارت‌های تعاملی`;
+      return `مرحله چهارم: شناسایی تصاویر واقعی`;
+    }
+
+    function renderDots() {
+      const container = document.getElementById(`q-dots-container`);
+      if (!container) return;
+      let html = ``;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const ans = appState.answers[q.id];
+        let cls = `q-dot`;
+        if (i === appState.currentIdx) cls += ` current`;
+        else if (ans && ans.correct) cls += ` answered-correct`;
+        else if (ans && !ans.correct) cls += ` answered-wrong`;
+
+        html += `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})" aria-label="سوال ${toFa(i + 1)}">${toFa(i + 1)}</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function jumpToQuestion(idx) {
+      if (appState.quizFinished) return;
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.currentIdx = idx;
+      tempSelectedCards = [];
+      renderQuestion();
+    }
+
+    function goToPrevQuestion() {
+      if (appState.quizFinished) return;
+      if (appState.currentIdx > 0) {
+        appState.currentIdx--;
+        tempSelectedCards = [];
+        renderQuestion();
+      }
+    }
+
+    function goToNextQuestion() {
+      if (appState.quizFinished) return;
+      if (appState.currentIdx < QUESTIONS.length - 1) {
+        appState.currentIdx++;
+        tempSelectedCards = [];
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[appState.currentIdx];
+      const ans = appState.answers[q.id];
+
+      const stageBadge = document.getElementById(`stage-badge`);
+      const qNumLabel = document.getElementById(`q-number-label`);
+      const qTopicLabel = document.getElementById(`q-topic-label`);
+      const qPrompt = document.getElementById(`q-prompt-text`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+
+      if (stageBadge) stageBadge.textContent = getStageLabel(q.stage);
+      if (qNumLabel) qNumLabel.textContent = `سوال ${toFa(appState.currentIdx + 1)} از ${toFa(QUESTIONS.length)}`;
+      if (qTopicLabel) qTopicLabel.textContent = q.topic;
+      if (qPrompt) qPrompt.textContent = q.prompt;
+      if (progFill) {
+        const pct = Math.round(((appState.currentIdx + 1) / QUESTIONS.length) * 100);
+        progFill.style.width = `${pct}%`;
+      }
+
+      renderDots();
+      renderVisual(q);
+      renderInteraction(q, ans);
+      renderFeedback(q, ans);
+
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextLabel = document.getElementById(`btn-next-label`);
+      if (prevBtn) prevBtn.disabled = (appState.currentIdx === 0);
+      if (nextLabel) {
+        nextLabel.textContent = (appState.currentIdx === QUESTIONS.length - 1)
+          ? `پایان آزمون و دریافت جایزه`
+          : `سوال بعدی`;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderInteraction(q, ans) {
+      const area = document.getElementById(`interaction-area`);
+      if (!area) return;
+
+      if (q.type === `mcq` || q.type === `photo`) {
+        let html = `<div class="options-grid">`;
+        for (let i = 0; i < q.options.length; i++) {
+          let cls = `option-btn`;
+          if (ans) {
+            if (i === q.correctIndex) cls += ` state-correct`;
+            else if (ans.chosen === i) cls += ` state-wrong`;
+          }
+          const dis = ans ? `disabled` : ``;
+          html += `<button type="button" class="${cls}" ${dis} onclick="submitMcq(${i})">
+            <span class="option-letter">${LETTERS[i]}</span>
+            <span>${q.options[i]}</span>
+          </button>`;
+        }
+        html += `</div>`;
+        area.innerHTML = html;
+      } else if (q.type === `tf`) {
+        let trueCls = `tf-btn`;
+        let falseCls = `tf-btn`;
+        if (ans) {
+          if (q.correctBool === true) trueCls += ` state-correct`;
+          else if (ans.chosen === true) trueCls += ` state-wrong`;
+
+          if (q.correctBool === false) falseCls += ` state-correct`;
+          else if (ans.chosen === false) falseCls += ` state-wrong`;
+        }
+        const dis = ans ? `disabled` : ``;
+        area.innerHTML = `<div class="tf-grid">
+          <button type="button" class="${trueCls}" ${dis} onclick="submitTf(true)">
+            <span>✓</span>
+            <span>درست</span>
+          </button>
+          <button type="button" class="${falseCls}" ${dis} onclick="submitTf(false)">
+            <span>✕</span>
+            <span>نادرست</span>
+          </button>
+        </div>`;
+      } else if (q.type === `cards`) {
+        const selectedList = ans ? ans.chosen : tempSelectedCards;
+        const reqText = q.requiredCount === 1
+          ? `۱ کارت درست را انتخاب کن`
+          : `${toFa(q.requiredCount)} کارت درست را انتخاب کن`;
+
+        let html = `<div style="display:grid;gap:var(--space-md);">
+          <div class="cards-instruction">
+            <span>راهنما: ${reqText} و سپس دکمه بررسی را بزن</span>
+            <span>انتخاب‌شده: ${toFa(selectedList.length)} از ${toFa(q.requiredCount)}</span>
+          </div>
+          <div class="interactive-cards-grid">`;
+
+        for (let i = 0; i < q.cards.length; i++) {
+          const card = q.cards[i];
+          const isSel = selectedList.indexOf(i) !== -1;
+          const isRightCard = q.correctIndices.indexOf(i) !== -1;
+          let cls = `pick-card`;
+          if (ans) {
+            if (isRightCard) cls += ` state-correct`;
+            else if (isSel && !isRightCard) cls += ` state-wrong`;
+          } else if (isSel) {
+            cls += ` selected`;
+          }
+          const dis = ans ? `disabled` : ``;
+          const mark = ans ? (isRightCard ? `✓` : (isSel ? `✕` : ``)) : (isSel ? `✓` : ``);
+
+          html += `<button type="button" class="${cls}" ${dis} onclick="toggleCard(${i})">
+            <div class="pick-card-top">
+              <i data-lucide="${card.icon}" aria-hidden="true" style="width:24px;height:24px;color:var(--primary);"></i>
+              <span class="pick-check">${mark}</span>
+            </div>
+            <span>${card.text}</span>
+          </button>`;
+        }
+        html += `</div>`;
+
+        if (!ans) {
+          const ready = tempSelectedCards.length === q.requiredCount;
+          const btnDisabled = ready ? `` : `disabled`;
+          html += `<div style="display:flex;justify-content:center;">
+            <button type="button" class="btn btn-gold" ${btnDisabled} onclick="submitCards()">
+              <i data-lucide="check-circle-2" aria-hidden="true" style="width:20px;height:20px;"></i>
+              <span>ثبت و بررسی کارت‌ها</span>
+            </button>
+          </div>`;
+        }
+        html += `</div>`;
+        area.innerHTML = html;
+      }
+    }
+
+    function submitMcq(chosenIdx) {
+      const q = QUESTIONS[appState.currentIdx];
+      if (appState.answers[q.id]) return;
+
+      const isCorrect = chosenIdx === q.correctIndex;
+      appState.answers[q.id] = { correct: isCorrect, chosen: chosenIdx };
+      if (isCorrect) {
+        appState.coins++;
+        updateCoinHeader(true);
+      }
+      persistState();
+      renderQuestion();
+    }
+
+    function submitTf(chosenBool) {
+      const q = QUESTIONS[appState.currentIdx];
+      if (appState.answers[q.id]) return;
+
+      const isCorrect = chosenBool === q.correctBool;
+      appState.answers[q.id] = { correct: isCorrect, chosen: chosenBool };
+      if (isCorrect) {
+        appState.coins++;
+        updateCoinHeader(true);
+      }
+      persistState();
+      renderQuestion();
+    }
+
+    function toggleCard(cardIdx) {
+      const q = QUESTIONS[appState.currentIdx];
+      if (appState.answers[q.id]) return;
+
+      const pos = tempSelectedCards.indexOf(cardIdx);
+      if (pos !== -1) {
+        tempSelectedCards.splice(pos, 1);
+      } else {
+        if (q.requiredCount === 1) {
+          tempSelectedCards = [cardIdx];
+        } else if (tempSelectedCards.length < q.requiredCount) {
+          tempSelectedCards.push(cardIdx);
+        }
+      }
+      renderInteraction(q, null);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function submitCards() {
+      const q = QUESTIONS[appState.currentIdx];
+      if (appState.answers[q.id]) return;
+      if (tempSelectedCards.length !== q.requiredCount) return;
+
+      const sortedPicked = tempSelectedCards.slice().sort();
+      const sortedCorrect = q.correctIndices.slice().sort();
+      let isCorrect = sortedPicked.length === sortedCorrect.length;
+      if (isCorrect) {
+        for (let i = 0; i < sortedCorrect.length; i++) {
+          if (sortedPicked[i] !== sortedCorrect[i]) {
+            isCorrect = false;
+            break;
+          }
+        }
+      }
+
+      appState.answers[q.id] = { correct: isCorrect, chosen: sortedPicked };
+      if (isCorrect) {
+        appState.coins++;
+        updateCoinHeader(true);
+      }
+      persistState();
+      renderQuestion();
+    }
+
+    function renderFeedback(q, ans) {
+      const wrap = document.getElementById(`feedback-wrap`);
+      const banner = document.getElementById(`feedback-banner`);
+      const expText = document.getElementById(`explanation-text`);
+      if (!wrap || !banner || !expText) return;
+
+      if (!ans) {
+        wrap.classList.remove(`visible`);
+        return;
+      }
+
+      wrap.classList.add(`visible`);
+      if (ans.correct) {
+        banner.className = `feedback-banner positive`;
+        banner.textContent = `آفرین پسر گلم! (+۱ سکه طلایی)`;
+      } else {
+        banner.className = `feedback-banner negative`;
+        banner.textContent = `بیشتر تلاش کن پسرم! پاسخ درست با رنگ سبز مشخص شد.`;
+      }
+      expText.textContent = q.explanation;
+    }
+
+    /* =========================================================================
+       VISUALS: ANIMATED SVGs (Stages 1–3) & PHOTOREALISTIC CANVAS (Stage 4)
+       ========================================================================= */
+    function renderVisual(q) {
+      const box = document.getElementById(`visual-stage`);
+      if (!box) return;
+
+      if (q.type === `photo`) {
+        box.innerHTML = `<canvas class="photo-canvas" width="640" height="320" aria-label="${q.caption}"></canvas>
+          <div class="visual-caption">${q.caption}</div>`;
+        const canvas = box.querySelector(`canvas`);
+        if (canvas) drawPhotorealisticScene(canvas, q.photoScene);
+        return;
+      }
+
+      const svgMap = {
+        'sieve-sugar': `<svg width="320" height="170" viewBox="0 0 320 170" aria-hidden="true">
+          <g class="anim-sieve">
+            <rect x="80" y="25" width="160" height="34" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></rect>
+            <line x1="90" y1="59" x2="230" y2="59" stroke="var(--on-surface)" stroke-width="3" stroke-dasharray="5 5"></line>
+            <circle cx="115" cy="40" r="10" fill="var(--gold)"></circle>
+            <circle cx="145" cy="38" r="11" fill="var(--gold)"></circle>
+            <circle cx="178" cy="41" r="10" fill="var(--gold)"></circle>
+            <circle cx="206" cy="39" r="9.5" fill="var(--gold)"></circle>
+          </g>
+          <g class="anim-fall">
+            <circle cx="115" cy="70" r="2.5" fill="var(--surface-container-low)"></circle>
+            <circle cx="142" cy="78" r="2.5" fill="var(--surface-container-low)"></circle>
+            <circle cx="168" cy="68" r="2.5" fill="var(--surface-container-low)"></circle>
+            <circle cx="195" cy="75" r="2.5" fill="var(--surface-container-low)"></circle>
+            <circle cx="130" cy="88" r="2.5" fill="var(--surface-container-low)"></circle>
+            <circle cx="182" cy="84" r="2.5" fill="var(--surface-container-low)"></circle>
+          </g>
+          <path d="M95 118 L225 118 L205 152 L115 152 Z" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3"></path>
+          <path d="M122 146 Q160 128 198 146 Z" fill="var(--surface-container-low)"></path>
+        </svg>`,
+
+        'sieve-peanuts': `<svg width="320" height="170" viewBox="0 0 320 170" aria-hidden="true">
+          <rect x="60" y="54" width="200" height="10" rx="5" fill="var(--primary)"></rect>
+          <rect x="85" y="54" width="14" height="10" fill="var(--surface-container)"></rect>
+          <rect x="125" y="54" width="14" height="10" fill="var(--surface-container)"></rect>
+          <rect x="165" y="54" width="14" height="10" fill="var(--surface-container)"></rect>
+          <rect x="205" y="54" width="14" height="10" fill="var(--surface-container)"></rect>
+          <ellipse cx="105" cy="36" rx="18" ry="11" fill="var(--gold)"></ellipse>
+          <ellipse cx="160" cy="36" rx="18" ry="11" fill="var(--gold)"></ellipse>
+          <ellipse cx="215" cy="36" rx="18" ry="11" fill="var(--gold)"></ellipse>
+          <g class="anim-fall">
+            <path d="M92 78 L99 88 L86 88 Z" fill="var(--gold-deep)"></path>
+            <circle cx="132" cy="92" r="4" fill="var(--on-surface-variant)"></circle>
+            <path d="M172 78 L179 89 L166 89 Z" fill="var(--gold-deep)"></path>
+            <circle cx="212" cy="88" r="4" fill="var(--on-surface-variant)"></circle>
+          </g>
+          <rect x="80" y="128" width="160" height="24" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"></rect>
+        </svg>`,
+
+        'rock-candy-3': `<svg width="340" height="170" viewBox="0 0 340 170" aria-hidden="true">
+          <!-- Glass 1 -->
+          <rect x="25" y="42" width="76" height="100" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></rect>
+          <rect x="28" y="68" width="70" height="71" rx="8" fill="var(--primary-container)"></rect>
+          <rect x="55" y="78" width="16" height="52" rx="4" fill="var(--gold)"></rect>
+          <text x="63" y="158" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">شاخه نبات</text>
+          <!-- Glass 2 -->
+          <rect x="132" y="42" width="76" height="100" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></rect>
+          <rect x="135" y="68" width="70" height="71" rx="8" fill="var(--primary-container)"></rect>
+          <rect x="148" y="114" width="12" height="12" rx="3" fill="var(--gold)"></rect>
+          <rect x="166" y="118" width="11" height="11" rx="3" fill="var(--gold)"></rect>
+          <rect x="180" y="110" width="12" height="12" rx="3" fill="var(--gold)"></rect>
+          <text x="170" y="158" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">خرده نبات</text>
+          <!-- Glass 3 -->
+          <rect x="239" y="42" width="76" height="100" rx="10" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"></rect>
+          <rect x="242" y="68" width="70" height="71" rx="8" fill="var(--secondary-container)"></rect>
+          <g class="anim-rise">
+            <circle cx="262" cy="116" r="3" fill="var(--gold)"></circle>
+            <circle cx="278" cy="108" r="3" fill="var(--gold)"></circle>
+            <circle cx="292" cy="120" r="3" fill="var(--gold)"></circle>
+          </g>
+          <text x="277" y="158" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="800">پودر نبات</text>
+        </svg>`,
+
+        'hot-vs-cold': `<svg width="320" height="170" viewBox="0 0 320 170" aria-hidden="true">
+          <!-- Hot Glass -->
+          <g class="anim-rise">
+            <path d="M72 34 Q65 24 72 14 M92 34 Q99 24 92 14" stroke="var(--error)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+          </g>
+          <rect x="44" y="46" width="84" height="96" rx="12" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="3"></rect>
+          <rect x="47" y="72" width="78" height="67" rx="9" fill="var(--gold-soft)"></rect>
+          <circle cx="86" cy="112" r="5" fill="var(--primary)" opacity="0.5"></circle>
+          <text x="86" y="159" text-anchor="middle" fill="var(--error)" font-size="13" font-weight="800">آب داغ</text>
+
+          <!-- Cold Glass -->
+          <rect x="192" y="46" width="84" height="96" rx="12" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></rect>
+          <rect x="195" y="72" width="78" height="67" rx="9" fill="var(--primary-container)"></rect>
+          <rect x="208" y="76" width="18" height="18" rx="4" fill="var(--surface-container-low)" opacity="0.85"></rect>
+          <rect x="242" y="78" width="16" height="16" rx="4" fill="var(--surface-container-low)" opacity="0.85"></rect>
+          <rect x="225" y="116" width="18" height="18" rx="3" fill="var(--surface-container-low)"></rect>
+          <text x="234" y="159" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="800">آب سرد</text>
+        </svg>`,
+
+        'stir-warm': `<svg width="260" height="170" viewBox="0 0 260 170" aria-hidden="true">
+          <rect x="82" y="48" width="96" height="96" rx="14" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></rect>
+          <rect x="85" y="74" width="90" height="67" rx="11" fill="var(--gold-soft)"></rect>
+          <g class="anim-stir">
+            <rect x="126" y="18" width="8" height="96" rx="4" fill="var(--gold-deep)"></rect>
+            <ellipse cx="130" cy="116" rx="14" ry="7" fill="var(--gold)"></ellipse>
+          </g>
+          <ellipse cx="130" cy="152" rx="48" ry="6" fill="var(--error)" opacity="0.7"></ellipse>
+        </svg>`,
+
+        'transparent-solution': `<svg width="320" height="160" viewBox="0 0 320 160" aria-hidden="true">
+          <rect x="22" y="64" width="52" height="32" rx="8" fill="var(--gold)"></rect>
+          <polygon points="74,70 140,48 140,112 74,90" fill="var(--gold-soft)" opacity="0.8"></polygon>
+          <rect x="140" y="34" width="80" height="92" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"></rect>
+          <polygon points="220,48 296,38 296,122 220,112" fill="var(--gold-soft)" opacity="0.75"></polygon>
+          <text x="258" y="84" text-anchor="middle" fill="var(--gold-deep)" font-size="13" font-weight="800">عبور نور</text>
+        </svg>`,
+
+        'solvent-solute': `<svg width="300" height="160" viewBox="0 0 300 160" aria-hidden="true">
+          <rect x="105" y="36" width="90" height="98" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"></rect>
+          <circle cx="130" cy="70" r="6" fill="var(--surface-container-low)"></circle>
+          <circle cx="165" cy="84" r="6" fill="var(--surface-container-low)"></circle>
+          <circle cx="140" cy="108" r="6" fill="var(--surface-container-low)"></circle>
+          <circle cx="172" cy="112" r="6" fill="var(--surface-container-low)"></circle>
+          <text x="54" y="85" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="800">آب = حلال</text>
+          <text x="246" y="85" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="800">نمک = حل‌شونده</text>
+        </svg>`,
+
+        'evaporation': `<svg width="280" height="165" viewBox="0 0 280 165" aria-hidden="true">
+          <g class="anim-rise">
+            <path d="M110 56 Q102 40 110 24 M140 54 Q148 38 140 22 M170 56 Q162 40 170 24" stroke="var(--primary-bright)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+          </g>
+          <path d="M72 74 L208 74 L190 120 L90 120 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"></path>
+          <rect x="102" y="108" width="12" height="9" rx="2" fill="var(--surface-container-low)"></rect>
+          <rect x="128" y="106" width="14" height="11" rx="2" fill="var(--surface-container-low)"></rect>
+          <rect x="155" y="108" width="12" height="9" rx="2" fill="var(--surface-container-low)"></rect>
+          <path d="M115 148 Q140 124 165 148 Z" fill="var(--gold)"></path>
+        </svg>`,
+
+        'oil-water-pour': `<svg width="280" height="165" viewBox="0 0 280 165" aria-hidden="true">
+          <g transform="rotate(-18 110 85)">
+            <rect x="65" y="34" width="84" height="94" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></rect>
+            <rect x="68" y="76" width="78" height="49" rx="8" fill="var(--primary-container)"></rect>
+            <rect x="68" y="54" width="78" height="22" fill="var(--gold)"></rect>
+          </g>
+          <path d="M150 48 Q186 54 192 98" stroke="var(--gold)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <rect x="166" y="104" width="64" height="46" rx="8" fill="var(--surface-container-low)" stroke="var(--gold-deep)" stroke-width="2.5"></rect>
+          <rect x="169" y="122" width="58" height="25" rx="6" fill="var(--gold)"></rect>
+        </svg>`,
+
+        'clean-air': `<svg width="260" height="160" viewBox="0 0 260 160" aria-hidden="true">
+          <circle cx="130" cy="80" r="62" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="4"></circle>
+          <circle cx="105" cy="60" r="8" fill="var(--primary-bright)"></circle>
+          <circle cx="155" cy="62" r="8" fill="var(--secondary-bright)"></circle>
+          <circle cx="130" cy="85" r="8" fill="var(--primary-bright)"></circle>
+          <circle cx="100" cy="105" r="8" fill="var(--secondary-bright)"></circle>
+          <circle cx="158" cy="104" r="8" fill="var(--primary-bright)"></circle>
+        </svg>`,
+
+        'safety-bottles': `<svg width="280" height="160" viewBox="0 0 280 160" aria-hidden="true">
+          <rect x="46" y="48" width="56" height="86" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"></rect>
+          <rect x="64" y="30" width="20" height="18" rx="4" fill="var(--primary)"></rect>
+          <rect x="178" y="48" width="56" height="86" rx="10" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3"></rect>
+          <rect x="196" y="30" width="20" height="18" rx="4" fill="var(--secondary)"></rect>
+          <circle cx="140" cy="90" r="24" fill="var(--error-soft)" stroke="var(--error)" stroke-width="3.5"></circle>
+          <path d="M126 76 L154 104 M154 76 L126 104" stroke="var(--error)" stroke-width="4" stroke-linecap="round"></path>
+        </svg>`,
+
+        'label-read': `<svg width="260" height="160" viewBox="0 0 260 160" aria-hidden="true">
+          <rect x="68" y="28" width="84" height="106" rx="12" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></rect>
+          <rect x="82" y="54" width="56" height="46" rx="6" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"></rect>
+          <line x1="90" y1="68" x2="130" y2="68" stroke="var(--on-surface)" stroke-width="3"></line>
+          <line x1="90" y1="82" x2="122" y2="82" stroke="var(--on-surface-variant)" stroke-width="3"></line>
+          <circle cx="158" cy="84" r="24" fill="var(--surface-container)" fill-opacity="0.7" stroke="var(--secondary)" stroke-width="4"></circle>
+          <line x1="175" y1="101" x2="198" y2="124" stroke="var(--secondary)" stroke-width="6" stroke-linecap="round"></line>
+        </svg>`,
+
+        'honey-milk': `<svg width="320" height="160" viewBox="0 0 320 160" aria-hidden="true">
+          <rect x="36" y="64" width="64" height="66" rx="10" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="3"></rect>
+          <rect x="40" y="92" width="56" height="35" rx="7" fill="var(--gold-soft)"></rect>
+          <text x="68" y="148" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="800">۱. شیر داغ + عسل</text>
+          <path d="M116 96 L158 96" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"></path>
+          <rect x="176" y="42" width="74" height="88" rx="12" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></rect>
+          <rect x="180" y="62" width="66" height="65" rx="9" fill="var(--surface-container)"></rect>
+          <text x="213" y="148" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="800">۲. افزودن شیر سرد</text>
+        </svg>`,
+
+        'kitchen-safety': `<svg width="260" height="160" viewBox="0 0 260 160" aria-hidden="true">
+          <rect x="52" y="34" width="64" height="96" rx="12" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"></rect>
+          <rect x="64" y="64" width="40" height="24" rx="5" fill="var(--secondary-container)"></rect>
+          <path d="M175 44 C175 44 150 76 150 96 C150 110 161 122 175 122 C189 122 200 110 200 96 C200 76 175 44 175 44 Z" fill="var(--primary-bright)"></path>
+        </svg>`,
+
+        'everyday-mix': `<svg width="320" height="150" viewBox="0 0 320 150" aria-hidden="true">
+          <circle cx="64" cy="75" r="42" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"></circle>
+          <text x="64" y="80" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="800">ساختمان</text>
+          <circle cx="160" cy="75" r="42" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"></circle>
+          <text x="160" y="80" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="800">آشپزی</text>
+          <circle cx="256" cy="75" r="42" fill="var(--surface-container-low)" stroke="var(--gold-deep)" stroke-width="3"></circle>
+          <text x="256" y="80" text-anchor="middle" fill="var(--gold-deep)" font-size="13" font-weight="800">دارو و بهداشت</text>
+        </svg>`
+      };
+
+      box.innerHTML = (svgMap[q.visual] || ``) + `<div class="visual-caption">${q.caption}</div>`;
+    }
+
+    /* Photorealistic Studio Renderers on Canvas for Stage 4 */
+    function drawPhotorealisticScene(canvas, scene) {
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      if (scene === `salad`) {
+        // Warm wooden tabletop background
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, `#5c3d28`);
+        bg.addColorStop(1, `#382315`);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        // Subtle wood grain
+        ctx.strokeStyle = `rgba(255,220,180,0.06)`;
+        ctx.lineWidth = 2;
+        for (let y = 12; y < h; y += 20) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.bezierCurveTo(w * 0.3, y + 6, w * 0.7, y - 6, w, y);
+          ctx.stroke();
+        }
+        // Bowl contact shadow
+        const sh = ctx.createRadialGradient(w * 0.5, h * 0.55, 60, w * 0.5, h * 0.55, 165);
+        sh.addColorStop(0, `rgba(0,0,0,0.6)`);
+        sh.addColorStop(1, `rgba(0,0,0,0)`);
+        ctx.fillStyle = sh;
+        ctx.fillRect(0, 0, w, h);
+        // Ceramic Bowl outer & inner rim
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.52, 145, 120, 0, 0, Math.PI * 2);
+        const rimGrad = ctx.createLinearGradient(w * 0.3, h * 0.2, w * 0.7, h * 0.85);
+        rimGrad.addColorStop(0, `#ffffff`);
+        rimGrad.addColorStop(1, `#cfd8dc`);
+        ctx.fillStyle = rimGrad;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.52, 128, 104, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `#1b4332`;
+        ctx.fill();
+        // Crisp lettuce leaves with radial organic shading
+        const leaves = [
+          [265, 130, 52, `#52b788`, `#2d6a4f`],
+          [370, 125, 48, `#74c69d`, `#2d6a4f`],
+          [318, 185, 56, `#40916c`, `#1b4332`],
+          [245, 185, 42, `#74c69d`, `#2d6a4f`],
+          [388, 180, 44, `#52b788`, `#1b4332`]
+        ];
+        for (let i = 0; i < leaves.length; i++) {
+          const lf = leaves[i];
+          const lg = ctx.createRadialGradient(lf[0] - 10, lf[1] - 10, 4, lf[0], lf[1], lf[2]);
+          lg.addColorStop(0, lf[3]);
+          lg.addColorStop(1, lf[4]);
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.ellipse(lf[0], lf[1], lf[2], lf[2] * 0.75, i * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Juicy cucumber slices
+        const cucs = [[255, 150], [345, 115], [385, 175], [295, 210]];
+        for (let i = 0; i < cucs.length; i++) {
+          const c = cucs[i];
+          ctx.beginPath();
+          ctx.arc(c[0], c[1], 24, 0, Math.PI * 2);
+          ctx.fillStyle = `#2b6b38`;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(c[0], c[1], 20, 0, Math.PI * 2);
+          ctx.fillStyle = `#b7e4c7`;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(c[0], c[1], 10, 0, Math.PI * 2);
+          ctx.fillStyle = `#d8f3dc`;
+          ctx.fill();
+        }
+        // Glossy cherry tomato halves
+        const toms = [[310, 140], [272, 196], [352, 198]];
+        for (let i = 0; i < toms.length; i++) {
+          const t = toms[i];
+          const tg = ctx.createRadialGradient(t[0] - 6, t[1] - 6, 3, t[0], t[1], 24);
+          tg.addColorStop(0, `#ff6b6b`);
+          tg.addColorStop(0.6, `#d62828`);
+          tg.addColorStop(1, `#800f2f`);
+          ctx.fillStyle = tg;
+          ctx.beginPath();
+          ctx.ellipse(t[0], t[1], 24, 18, i * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+          // Gloss highlight
+          ctx.fillStyle = `rgba(255,255,255,0.45)`;
+          ctx.beginPath();
+          ctx.ellipse(t[0] - 8, t[1] - 6, 6, 3, -0.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Golden sweetcorn kernels
+        const corns = [[320, 168], [334, 162], [326, 178], [292, 128], [362, 148], [240, 168]];
+        for (let i = 0; i < corns.length; i++) {
+          const cr = corns[i];
+          const cg = ctx.createRadialGradient(cr[0] - 2, cr[1] - 2, 1, cr[0], cr[1], 7);
+          cg.addColorStop(0, `#fff3b0`);
+          cg.addColorStop(1, `#e09f3e`);
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.arc(cr[0], cr[1], 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (scene === `saltwater`) {
+        // Studio marble table
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, `#dceefb`);
+        bg.addColorStop(0.62, `#f0f4f8`);
+        bg.addColorStop(1, `#cbd5e1`);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        // Glass caustic shadow
+        const sh = ctx.createRadialGradient(340, 248, 20, 340, 248, 120);
+        sh.addColorStop(0, `rgba(14,116,144,0.28)`);
+        sh.addColorStop(1, `rgba(14,116,144,0)`);
+        ctx.fillStyle = sh;
+        ctx.fillRect(190, 200, 300, 100);
+        // Crystal Glass Tumbler
+        const gx = 240, gy = 54, gw = 140, gh = 192;
+        const waterGrad = ctx.createLinearGradient(gx, gy + 50, gx + gw, gy + gh);
+        waterGrad.addColorStop(0, `rgba(224,247,250,0.72)`);
+        waterGrad.addColorStop(0.5, `rgba(178,235,242,0.55)`);
+        waterGrad.addColorStop(1, `rgba(128,222,234,0.7)`);
+        ctx.fillStyle = waterGrad;
+        ctx.beginPath();
+        ctx.moveTo(gx + 6, gy + 52);
+        ctx.lineTo(gx + gw - 6, gy + 52);
+        ctx.lineTo(gx + gw - 14, gy + gh - 8);
+        ctx.lineTo(gx + 14, gy + gh - 8);
+        ctx.closePath();
+        ctx.fill();
+        // Water meniscus
+        ctx.beginPath();
+        ctx.ellipse(gx + gw * 0.5, gy + 52, gw * 0.45, 9, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,0.65)`;
+        ctx.fill();
+        // Glass outline & specular reflections
+        ctx.strokeStyle = `rgba(255,255,255,0.9)`;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(gx, gy);
+        ctx.lineTo(gx + 14, gy + gh);
+        ctx.lineTo(gx + gw - 14, gy + gh);
+        ctx.lineTo(gx + gw, gy);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(gx + gw * 0.5, gy, gw * 0.5, 11, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(148,163,184,0.75)`;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        // Vertical glass highlight
+        const spec = ctx.createLinearGradient(gx + 18, 0, gx + 36, 0);
+        spec.addColorStop(0, `rgba(255,255,255,0.55)`);
+        spec.addColorStop(1, `rgba(255,255,255,0)`);
+        ctx.fillStyle = spec;
+        ctx.fillRect(gx + 18, gy + 10, 18, gh - 20);
+        // Salt crystal pile beside the glass
+        for (let i = 0; i < 65; i++) {
+          const sx = 435 + (Math.sin(i * 19.3) * 32);
+          const sy = 242 - Math.abs(Math.cos(i * 7.1)) * 22;
+          ctx.fillStyle = i % 3 === 0 ? `#ffffff` : `#e2e8f0`;
+          ctx.fillRect(sx, sy, 4, 4);
+        }
+      } else if (scene === `oilwater`) {
+        // Bright studio surface
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, `#e0f2fe`);
+        bg.addColorStop(0.65, `#f8fafc`);
+        bg.addColorStop(1, `#cbd5e1`);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        // Glass shadow
+        ctx.fillStyle = `rgba(15,23,42,0.16)`;
+        ctx.beginPath();
+        ctx.ellipse(320, 260, 88, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        const gx = 245, gy = 40, gw = 150, gh = 216;
+        // Water layer (bottom)
+        const wg = ctx.createLinearGradient(gx, 145, gx + gw, 252);
+        wg.addColorStop(0, `rgba(186,230,253,0.85)`);
+        wg.addColorStop(1, `rgba(56,189,248,0.65)`);
+        ctx.fillStyle = wg;
+        ctx.fillRect(gx + 8, 148, gw - 16, 102);
+        // Golden oil layer (top)
+        const og = ctx.createLinearGradient(gx, 86, gx + gw, 148);
+        og.addColorStop(0, `#fde047`);
+        og.addColorStop(0.5, `#f59e0b`);
+        og.addColorStop(1, `#d97706`);
+        ctx.fillStyle = og;
+        ctx.fillRect(gx + 8, 88, gw - 16, 60);
+        // Sharp boundary & shimmering oil droplets at interface
+        ctx.strokeStyle = `rgba(180,83,9,0.6)`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(gx + 8, 148);
+        ctx.lineTo(gx + gw - 8, 148);
+        ctx.stroke();
+        const drops = [275, 298, 325, 355, 372];
+        for (let i = 0; i < drops.length; i++) {
+          ctx.beginPath();
+          ctx.arc(drops[i], 144, 4 + (i % 2) * 2, 0, Math.PI * 2);
+          ctx.fillStyle = `#fef08a`;
+          ctx.fill();
+        }
+        // Oil surface ellipse
+        ctx.beginPath();
+        ctx.ellipse(gx + gw * 0.5, 88, gw * 0.45, 10, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `#fef08a`;
+        ctx.fill();
+        // Glass highlights
+        ctx.strokeStyle = `rgba(255,255,255,0.92)`;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(gx + 4, gy, gw - 8, gh);
+        ctx.fillStyle = `rgba(255,255,255,0.35)`;
+        ctx.fillRect(gx + 18, gy + 8, 16, gh - 16);
+      } else if (scene === `dust`) {
+        // Dark sunlit room with volumetric sunbeams
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, `#1e293b`);
+        bg.addColorStop(1, `#0f172a`);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        // Diagonal sunbeam shafts
+        const beam1 = ctx.createLinearGradient(580, 0, 140, h);
+        beam1.addColorStop(0, `rgba(254,243,199,0.52)`);
+        beam1.addColorStop(1, `rgba(254,243,199,0.02)`);
+        ctx.fillStyle = beam1;
+        ctx.beginPath();
+        ctx.moveTo(460, 0);
+        ctx.lineTo(620, 0);
+        ctx.lineTo(290, h);
+        ctx.lineTo(70, h);
+        ctx.closePath();
+        ctx.fill();
+
+        const beam2 = ctx.createLinearGradient(420, 0, 20, h);
+        beam2.addColorStop(0, `rgba(253,224,71,0.28)`);
+        beam2.addColorStop(1, `rgba(253,224,71,0)`);
+        ctx.fillStyle = beam2;
+        ctx.beginPath();
+        ctx.moveTo(310, 0);
+        ctx.lineTo(410, 0);
+        ctx.lineTo(110, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+        // Floating dust motes (sharp & bokeh)
+        for (let i = 0; i < 85; i++) {
+          const t = (i * 37) % 100 / 100;
+          const px = 90 + (i * 53) % 480;
+          const py = 18 + (i * 29) % 280;
+          const r = (i % 5 === 0) ? 4.5 : (i % 2 === 0 ? 2 : 1.2);
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fillStyle = (i % 5 === 0)
+            ? `rgba(254,240,138,0.32)`
+            : `rgba(255,251,235,${0.4 + t * 0.5})`;
+          ctx.fill();
+        }
+      } else if (scene === `saffron`) {
+        // Warm Persian stone tabletop
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, `#fef3c7`);
+        bg.addColorStop(0.55, `#f8fafc`);
+        bg.addColorStop(1, `#e2e8f0`);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        // Amber light refraction shadow
+        const amberSh = ctx.createRadialGradient(255, 252, 12, 255, 252, 95);
+        amberSh.addColorStop(0, `rgba(245,158,11,0.55)`);
+        amberSh.addColorStop(1, `rgba(245,158,11,0)`);
+        ctx.fillStyle = amberSh;
+        ctx.fillRect(140, 200, 240, 110);
+        // Estekan (slim-waisted Persian tea glass)
+        ctx.beginPath();
+        ctx.moveTo(265, 62);
+        ctx.quadraticCurveTo(280, 145, 268, 232);
+        ctx.lineTo(372, 232);
+        ctx.quadraticCurveTo(360, 145, 375, 62);
+        ctx.closePath();
+        const safGrad = ctx.createRadialGradient(320, 140, 10, 320, 150, 95);
+        safGrad.addColorStop(0, `#fde047`);
+        safGrad.addColorStop(0.55, `#f59e0b`);
+        safGrad.addColorStop(1, `#b45309`);
+        ctx.fillStyle = safGrad;
+        ctx.fill();
+        // Top surface of saffron infusion
+        ctx.beginPath();
+        ctx.ellipse(320, 72, 52, 9, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `#fef08a`;
+        ctx.fill();
+        // Crisp glass specular shine
+        ctx.strokeStyle = `rgba(255,255,255,0.92)`;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(262, 52);
+        ctx.quadraticCurveTo(278, 145, 266, 236);
+        ctx.lineTo(374, 236);
+        ctx.quadraticCurveTo(362, 145, 378, 52);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(255,255,255,0.45)`;
+        ctx.fillRect(280, 72, 12, 152);
+        // Crimson dried saffron threads on saucer beside cup
+        ctx.strokeStyle = `#b91c1c`;
+        ctx.lineWidth = 2.5;
+        for (let i = 0; i < 9; i++) {
+          ctx.beginPath();
+          ctx.moveTo(430 + i * 7, 238);
+          ctx.quadraticCurveTo(440 + i * 6, 224, 452 + i * 6, 236);
+          ctx.stroke();
+        }
+      }
+    }
+
+    /* =========================================================================
+       FINISH QUIZ, PRIZES, CONFETTI & BALE REPORT CARD
+       ========================================================================= */
+    function finishQuiz() {
+      appState.quizFinished = true;
+      const correct = countCorrect();
+      const wrong = QUESTIONS.length - correct;
+
+      const nameEl = document.getElementById(`result-student-name`);
+      const scoreEl = document.getElementById(`stat-score`);
+      const corEl = document.getElementById(`stat-correct`);
+      const wrgEl = document.getElementById(`stat-wrong`);
+      const coinEl = document.getElementById(`stat-coins`);
+
+      const fullName = `${appState.student.firstName} ${appState.student.lastName}`.trim();
+      if (nameEl) nameEl.textContent = fullName || `قهرمان علوم`;
+      if (scoreEl) scoreEl.textContent = `${toFa(correct)} از ${toFa(QUESTIONS.length)}`;
+      if (corEl) corEl.textContent = toFa(correct);
+      if (wrgEl) wrgEl.textContent = toFa(wrong);
+      if (coinEl) coinEl.textContent = toFa(appState.coins);
+
+      updatePrizeCardsUI();
+      updateReportCardUI();
+      persistState();
+      switchView(`view-results`);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function getEligiblePrizeKey(coins) {
+      if (coins >= 1 && coins <= 5) return `shoes`;
+      if (coins >= 6 && coins <= 10) return `bike`;
+      if (coins >= 11) return `ball`;
+      return null;
+    }
+
+    function getPrizeTitle(key) {
+      if (key === `shoes`) return `کفش فوتبال`;
+      if (key === `bike`) return `دوچرخه`;
+      if (key === `ball`) return `توپ فوتبال`;
+      return `هنوز انتخاب نشده`;
+    }
+
+    function updatePrizeCardsUI() {
+      const eligible = getEligiblePrizeKey(appState.coins);
+      const guideEl = document.getElementById(`prize-guide-text`);
+      const statusChip = document.getElementById(`prize-status-chip`);
+
+      if (guideEl) {
+        if (!eligible) {
+          guideEl.textContent = `هنوز سکه‌ای جمع نکرده‌ای! در تلاش بعدی با پاسخ درست به سوالات، سکه جمع کن و جایزه بگیر.`;
+        } else if (appState.selectedPrize) {
+          guideEl.textContent = `تبریک! جایزه «${getPrizeTitle(appState.selectedPrize)}» با موفقیت برای تو ثبت شد و بقیه گزینه‌ها قفل شدند.`;
+        } else {
+          guideEl.textContent = `با توجه به ${toFa(appState.coins)} سکه طلایی، جایزه «${getPrizeTitle(eligible)}» برای تو باز شده است! روی آن کلیک کن تا جایزه‌ات روشن و بزرگ شود.`;
+        }
+      }
+
+      if (statusChip) {
+        statusChip.textContent = appState.selectedPrize
+          ? `جایزه ثبت شده: ${getPrizeTitle(appState.selectedPrize)}`
+          : `فقط ۱ جایزه قابل انتخاب است`;
+      }
+
+      const cards = document.querySelectorAll(`.prize-card`);
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        const key = card.getAttribute(`data-prize`);
+        const stateLabel = card.querySelector(`[data-prize-state]`);
+
+        card.classList.remove(`unlocked`, `locked`, `claimed`);
+        if (appState.selectedPrize) {
+          if (key === appState.selectedPrize) {
+            card.classList.add(`claimed`);
+            card.disabled = false;
+            if (stateLabel) stateLabel.textContent = `دریافت شد!`;
+          } else {
+            card.classList.add(`locked`);
+            card.disabled = true;
+            if (stateLabel) stateLabel.textContent = `قفل‌شده`;
+          }
+        } else if (key === eligible) {
+          card.classList.add(`unlocked`);
+          card.disabled = false;
+          if (stateLabel) stateLabel.textContent = `باز شده! کلیک کن`;
+        } else {
+          card.classList.add(`locked`);
+          card.disabled = true;
+          if (stateLabel) stateLabel.textContent = `قفل (نیاز به سکه متناسب)`;
+        }
+      }
+    }
+
+    function claimPrize(prizeKey) {
+      if (appState.selectedPrize) return;
+      const eligible = getEligiblePrizeKey(appState.coins);
+      if (prizeKey !== eligible) return;
+
+      appState.selectedPrize = prizeKey;
+      updatePrizeCardsUI();
+      updateReportCardUI();
+      persistState();
+      launchConfetti();
+
+      const fb = document.getElementById(`prize-feedback`);
+      if (fb) {
+        fb.textContent = `آفرین قهرمان! جایزه «${getPrizeTitle(prizeKey)}» با درخشش طلایی برای تو ثبت شد!`;
+        fb.className = `inline-message success`;
+      }
+    }
+
+    function launchConfetti() {
+      const reduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (reduced) return;
+
+      const canvas = document.getElementById(`confetti-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = [`#0ea5e9`, `#14b8a6`, `#f59e0b`, `#fde047`, `#0369a1`, `#ffffff`];
+      const pieces = [];
+      for (let i = 0; i < 120; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height * 0.6,
+          w: 7 + Math.random() * 8,
+          h: 6 + Math.random() * 10,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.16,
+          color: colors[i % colors.length]
+        });
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      const startTime = Date.now();
+
+      function tick() {
+        const elapsed = Date.now() - startTime;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < pieces.length; i++) {
+          const p = pieces[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+          ctx.restore();
+        }
+
+        if (elapsed < 2800) {
+          confettiAnimId = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+      confettiAnimId = requestAnimationFrame(tick);
+    }
+
+    function updateReportCardUI() {
+      const fullName = `${appState.student.firstName} ${appState.student.lastName}`.trim();
+      const attemptLabel = formatAttemptLabel(appState.loginCount);
+      const correct = countCorrect();
+      const wrong = QUESTIONS.length - correct;
+      const prizeName = appState.selectedPrize ? getPrizeTitle(appState.selectedPrize) : `انتخاب نشده`;
+
+      const rcName = document.getElementById(`rc-name`);
+      const rcClass = document.getElementById(`rc-class`);
+      const rcAttempt = document.getElementById(`rc-attempt`);
+      const rcScore = document.getElementById(`rc-score`);
+      const rcPrize = document.getElementById(`rc-prize`);
+      const balePreview = document.getElementById(`bale-text-preview`);
+
+      if (rcName) rcName.textContent = fullName;
+      if (rcClass) rcClass.textContent = appState.student.className;
+      if (rcAttempt) rcAttempt.textContent = attemptLabel;
+      if (rcScore) rcScore.textContent = `${toFa(correct)} از ${toFa(QUESTIONS.length)} (${toFa(appState.coins)} سکه)`;
+      if (rcPrize) rcPrize.textContent = prizeName;
+
+      if (balePreview) {
+        balePreview.value = `کارنامه آزمون علوم چهارم (مخلوط‌ها و محلول‌ها)\n` +
+          `نام دانش‌آموز: ${fullName}\n` +
+          `کلاس: ${appState.student.className}\n` +
+          `تعداد ورود: ${attemptLabel}\n` +
+          `نمره نهایی: ${toFa(correct)} از ${toFa(QUESTIONS.length)}\n` +
+          `درست: ${toFa(correct)} | نادرست: ${toFa(wrong)}\n` +
+          `سکه طلایی: ${toFa(appState.coins)}\n` +
+          `جایزه دریافتی: ${prizeName}\n` +
+          `تهیه و تنظیم: فروزان شاه اویسی`;
+      }
+    }
+
+    async function copyReportForBale() {
+      const txtEl = document.getElementById(`bale-text-preview`);
+      const msgEl = document.getElementById(`share-feedback`);
+      if (!txtEl) return;
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        try {
+          await navigator.clipboard.writeText(txtEl.value);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        txtEl.select();
+        try {
+          copied = document.execCommand(`copy`);
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (msgEl) {
+        if (copied) {
+          msgEl.textContent = `متن کارنامه با موفقیت کپی شد! اکنون وارد پیام‌رسان بله (ble.ir) شوید و در صفحه معلم Paste (جای‌گذاری) کنید.`;
+          msgEl.className = `inline-message success`;
+        } else {
+          msgEl.textContent = `متن داخل کادر بالا آماده است؛ آن را انتخاب و کپی کنید و در پیام‌رسان بله برای معلم ارسال نمایید.`;
+          msgEl.className = `inline-message error`;
+        }
+      }
+    }
+
+    function downloadReportImage() {
+      const c = document.createElement(`canvas`);
+      c.width = 900;
+      c.height = 560;
+      const ctx = c.getContext(`2d`);
+      if (!ctx) return;
+
+      // Sky & Turquoise card background
+      const bg = ctx.createLinearGradient(0, 0, 900, 560);
+      bg.addColorStop(0, `#f0f9ff`);
+      bg.addColorStop(1, `#cffafe`);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 900, 560);
+
+      // Card panel
+      ctx.fillStyle = `#ffffff`;
+      ctx.strokeStyle = `#0369a1`;
+      ctx.lineWidth = 6;
+      ctx.fillRect(36, 36, 828, 488);
+      ctx.strokeRect(36, 36, 828, 488);
+
+      // Top banner
+      ctx.fillStyle = `#0369a1`;
+      ctx.fillRect(36, 36, 828, 92);
+
+      ctx.direction = `rtl`;
+      ctx.textAlign = `center`;
+      ctx.fillStyle = `#ffffff`;
+      ctx.font = `bold 30px Vazirmatn, sans-serif`;
+      ctx.fillText(`کارنامه آزمون علوم چهارم — مخلوط‌ها و محلول‌ها`, 450, 92);
+
+      const fullName = `${appState.student.firstName} ${appState.student.lastName}`.trim();
+      const correct = countCorrect();
+      const wrong = QUESTIONS.length - correct;
+      const prizeName = appState.selectedPrize ? getPrizeTitle(appState.selectedPrize) : `انتخاب نشده`;
+
+      ctx.textAlign = `right`;
+      ctx.fillStyle = `#0f2942`;
+      ctx.font = `bold 24px Vazirmatn, sans-serif`;
+      ctx.fillText(`نام دانش‌آموز: ${fullName}`, 820, 182);
+      ctx.fillText(`کلاس: ${appState.student.className}    |    ${formatAttemptLabel(appState.loginCount)}`, 820, 226);
+
+      // Score Boxes
+      ctx.fillStyle = `#e0f2fe`;
+      ctx.fillRect(600, 268, 220, 110);
+      ctx.fillStyle = `#dcfce7`;
+      ctx.fillRect(340, 268, 220, 110);
+      ctx.fillStyle = `#fef3c7`;
+      ctx.fillRect(80, 268, 220, 110);
+
+      ctx.textAlign = `center`;
+      ctx.fillStyle = `#0369a1`;
+      ctx.font = `bold 28px Vazirmatn, sans-serif`;
+      ctx.fillText(`${toFa(correct)} از ${toFa(QUESTIONS.length)}`, 710, 320);
+      ctx.font = `18px Vazirmatn, sans-serif`;
+      ctx.fillText(`نمره نهایی`, 710, 355);
+
+      ctx.fillStyle = `#15803d`;
+      ctx.font = `bold 28px Vazirmatn, sans-serif`;
+      ctx.fillText(`${toFa(correct)} درست / ${toFa(wrong)} نادرست`, 450, 320);
+      ctx.font = `18px Vazirmatn, sans-serif`;
+      ctx.fillText(`وضعیت پاسخ‌ها`, 450, 355);
+
+      ctx.fillStyle = `#b45309`;
+      ctx.font = `bold 28px Vazirmatn, sans-serif`;
+      ctx.fillText(`${toFa(appState.coins)} سکه`, 190, 320);
+      ctx.font = `18px Vazirmatn, sans-serif`;
+      ctx.fillText(`جایزه: ${prizeName}`, 190, 355);
+
+      ctx.fillStyle = `#3b5978`;
+      ctx.font = `bold 18px Vazirmatn, sans-serif`;
+      ctx.fillText(`تهیه و تنظیم: فروزان شاه اویسی`, 450, 488);
+
+      const dataUrl = c.toDataURL(`image/png`);
+      const base64 = dataUrl.split(`,`)[1] || ``;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename: `karnameh-olom4.png`
+        });
+      }
+
+      const msgEl = document.getElementById(`share-feedback`);
+      if (msgEl) {
+        msgEl.textContent = `تصویر کارت کارنامه آماده دانلود شد! می‌توانید آن را در پیام‌رسان بله ارسال کنید.`;
+        msgEl.className = `inline-message success`;
+      }
+    }
+
+    function startNewAttempt(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `برای ثبت تلاش جدید دوباره کلیک کن`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `شروع تلاش جدید`;
+      }
+
+      appState.loginCount++;
+      appState.currentIdx = 0;
+      appState.coins = 0;
+      appState.answers = {};
+      appState.quizStarted = false;
+      appState.quizFinished = false;
+      appState.selectedPrize = null;
+      tempSelectedCards = [];
+
+      updateAttemptBadges();
+      updateCoinHeader(false);
+      persistState();
+      switchView(`view-login`);
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          saved = null;
+        }
+      }
+
+      if (saved && typeof saved.loginCount === `number` && saved.loginCount >= 1) {
+        appState.loginCount = saved.loginCount + 1;
+      } else {
+        appState.loginCount = 1;
+      }
+
+      if (saved && saved.student) {
+        const fn = document.getElementById(`input-fname`);
+        const ln = document.getElementById(`input-lname`);
+        const cl = document.getElementById(`input-class`);
+        if (fn && saved.student.firstName) fn.value = saved.student.firstName;
+        if (ln && saved.student.lastName) ln.value = saved.student.lastName;
+        if (cl && saved.student.className) cl.value = saved.student.className;
+      }
+
+      updateAttemptBadges();
+      updateCoinHeader(false);
+      await persistState();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
